@@ -1,17 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Header from "./components/Header.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
+import CatalogPage from "./pages/CatalogPage.jsx";
 
 export default function App() {
   const [screen, setScreen] = useState("catalog");
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
+  
+  const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem("shop_user");
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
-    }
-  }, []);
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
 
   const handleLogin = (userData) => {
     setUser(userData);
@@ -43,10 +41,10 @@ export default function App() {
         )}
 
         {screen === "catalog" && (
-          <div className="panel">
-            <h1>Каталог (в разработке)</h1>
-            {user && <p>Привет, {user.fullName}!</p>}
-          </div>
+          <CatalogPage 
+            user={user} 
+            onSelectProduct={(id) => console.log("Выбран товар:", id)} 
+          />
         )}
       </main>
     </div>

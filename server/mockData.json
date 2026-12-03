@@ -60,7 +60,7 @@
         "composition": "Сетка, полиуретан, EVA-подошва",
         "description": "Лёгкие беговые кроссовки с амортизирующей подошвой для города и зала.",
         "base_price": 5600,
-        "image": "/images/airrun.png",
+        "image": "/public/images/airrun.png",
         "variants": [
           {
             "id": 101,
@@ -93,7 +93,7 @@
         "composition": "Натуральная кожа, натуральный мех, ТЭП",
         "description": "Утеплённые зимние ботинки с противоскользящим протектором.",
         "base_price": 11200,
-        "image": "/images/nordic_boot.png",
+        "image": "/public/images/nordic_boot.png",
         "variants": [
           {
             "id": 201,
@@ -121,7 +121,7 @@
         "composition": "Натуральная кожа, текстильная подкладка",
         "description": "Классические дерби для офиса и деловых встреч.",
         "base_price": 7600,
-        "image": "",
+        "image": "public/images/classic_derby.png",
         "variants": [
           {
             "id": 301,
@@ -144,7 +144,7 @@
         "composition": "Мембрана Gore-Tex, синтетика, резина",
         "description": "Влагозащитные кроссовки для пересечённой местности и походов.",
         "base_price": 12800,
-        "image": "/images/urban_trail.png",
+        "image": "/public/images/urban_trail.png",
         "variants": [
           {
             "id": 401,
@@ -172,7 +172,7 @@
         "composition": "Нубук, анатомическая стелька, полиуретан",
         "description": "Летние сандалии с регулируемыми ремешками для длительных прогулок.",
         "base_price": 4600,
-        "image": "",
+        "image": "public/images/breeze_comfort.png",
         "variants": [
           {
             "id": 501,
