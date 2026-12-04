@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/Header.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import CatalogPage from "./pages/CatalogPage.jsx";
 import ProductDetailPage from "./pages/ProductDetailPage.jsx";
+import OrdersPage from "./pages/OrdersPage.jsx";
 
 export default function App() {
   const [screen, setScreen] = useState("catalog");
@@ -12,6 +13,13 @@ export default function App() {
     const savedUser = localStorage.getItem("shop_user");
     return savedUser ? JSON.parse(savedUser) : null;
   });
+
+  useEffect(() => {
+    if (screen === "catalog") document.title = "ООО «СтепМаркет» — Каталог";
+    if (screen === "login") document.title = "ООО «СтепМаркет» — Вход";
+    if (screen === "detail") document.title = "ООО «СтепМаркет» — Карточка товара";
+    if (screen === "orders") document.title = "ООО «СтепМаркет» — Заказы";
+  }, [screen]);
 
   const handleLogin = (userData) => {
     setUser(userData);
@@ -60,6 +68,13 @@ export default function App() {
             user={user}
             onBack={() => setScreen("catalog")}
           />
+        )}
+
+        {screen === "orders" && (
+          <OrdersPage
+          user={user}
+          onBack={() => setScreen("catalog")}
+        />
         )}
       </main>
     </div>

@@ -25,20 +25,20 @@ export default function CatalogPage({ user, onSelectProduct }) {
   }, []);
 
   useEffect(() => {
-    async function loadProducts() {
-      setLoading(true);
-      setError("");
-      try {
-        const data = await getProducts({ search, categoryId, sort });
-        setProducts(data);
-      } catch (err) {
-        console.error("Ошибка загрузки товаров:", err);
-        setError("Не удалось загрузить товары.");
-      } finally {
-        setLoading(false);
-      }
+  async function loadProducts() {
+    setLoading(true);
+    setError("");
+    try {
+      const data = await getProducts({ search, categoryId, sort });
+      setProducts(data);
+    } catch (err) {
+      console.error("Ошибка загрузки товаров:", err);
+      setError("Не удалось загрузить товары.");
+    } finally {
+      setLoading(false);
     }
-    loadProducts();
+  }
+  loadProducts();
   }, [search, categoryId, sort]);
 
   return (
@@ -78,7 +78,15 @@ export default function CatalogPage({ user, onSelectProduct }) {
       )}
 
       {loading && <p>Загрузка...</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      
+      {error && (
+        <div style={{ textAlign: "center", margin: "20px 0" }}>
+          <p style={{ color: "red" }}>{error}</p>
+          <button className="btn" onClick={() => window.location.reload()}>
+            Повторить
+          </button>
+        </div>
+      )}
 
       {!loading && !error && (
         <div className="catalog-list">

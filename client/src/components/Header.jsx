@@ -1,5 +1,5 @@
 export default function Header({ user, companyName, onNavigate, onLogout }) {
-  const canManageOrders = user && (user.role === "manager" || user.role === "admin");
+  const canSeeOrders = user !== null;
 
   return (
     <header className="app-header">
@@ -12,7 +12,7 @@ export default function Header({ user, companyName, onNavigate, onLogout }) {
       </div>
 
       <div className="header-actions">
-        {canManageOrders && (
+        {canSeeOrders && (
           <button className="btn" onClick={() => onNavigate("orders")}>
             Заказы
           </button>
