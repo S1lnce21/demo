@@ -53,7 +53,26 @@ router.get('/:id', async (req, res) => {
   try {
     const product = await Product.findByPk(req.params.id, { include: [{ model: Category }] });
     if (!product) return res.status(404).json({ error: 'Товар не найден' });
-    res.json(product);
+
+    const lastMonth = new Date();
+    lastMonth.setMonth(lastMonth.getMonth() - 1);
+
+    const orderExists = await Order.findOne({
+      where: {
+        productId: product.id,
+        status: { [Op.ne]: 'cancelled' },
+        createdAt: { [Op.gte]: lastMonth },
+      },
+    });
+
+    const discountPercent = orderExists ? 0 : 25;
+    const finalPrice = product.price * (1 - discountPercent / 100);
+
+    res.json({
+      ...product.toJSON(),
+      discountPercent,
+      finalPrice,
+    });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
